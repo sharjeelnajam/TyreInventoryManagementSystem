@@ -56,7 +56,7 @@ builder.Services.AddScoped<IVatSettingsClientService, VatSettingsClientService>(
 builder.Services.AddServerSideBlazor()
     .AddCircuitOptions(options => 
     { 
-        options.DetailedErrors = true;
+        options.DetailedErrors = builder.Environment.IsDevelopment();
         options.MaxBufferedUnacknowledgedRenderBatches = 10;
     });
 

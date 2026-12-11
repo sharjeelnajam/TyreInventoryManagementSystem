@@ -60,12 +60,20 @@ namespace Infrastructure.Identity
             if (httpUser?.Identity?.IsAuthenticated == true)
                 return httpUser;
 
-            var authState = _authenticationStateProvider
-                .GetAuthenticationStateAsync()
-                .GetAwaiter()
-                .GetResult();
+            try
+            {
+                var authState = _authenticationStateProvider
+                    .GetAuthenticationStateAsync()
+                    .GetAwaiter()
+                    .GetResult();
 
-            return authState.User;
+                return authState.User;
+            }
+            catch (InvalidOperationException)
+            {
+                // No Razor component scope (e.g. startup seeding), so there is no current user
+                return null;
+            }
         }
     }
 }

@@ -58,9 +58,9 @@
                 <thead class="table-primary">
                     <tr>
                         <th>Bill #</th>
+                        <th>Size</th>
                         <th>Bill to</th>
                         <th>Opened</th>
-                        <th>Size</th>
                         <th>Status</th>
                         @if (!showOpen)
                         {
@@ -78,9 +78,9 @@
                         {
                             <tr>
                                 <td><strong>@bill.BillNumber</strong></td>
+                                <td>@GetBillSizeDisplay(bill)</td>
                                 <td>@(bill.CustomerName ?? "Walk-in")</td>
                                 <td>@bill.OpenedAt.ToString("dd MMM yyyy HH:mm")</td>
-                                <td>@GetBillSizeDisplay(bill)</td>
                                 <td>
                                     @if (string.Equals(bill.PaymentStatus, "Hold", StringComparison.OrdinalIgnoreCase))
                                     {
@@ -103,9 +103,9 @@
                         {
                             <tr>
                                 <td><strong>@bill.BillNumber</strong></td>
+                                <td>@GetBillSizeDisplay(bill)</td>
                                 <td>@(bill.CustomerName ?? "Walk-in")</td>
                                 <td>@bill.OpenedAt.ToString("dd MMM yyyy HH:mm")</td>
-                                <td>@GetBillSizeDisplay(bill)</td>
                                 <td>
                                     <span class="badge bg-success">Paid</span>
                                 </td>
